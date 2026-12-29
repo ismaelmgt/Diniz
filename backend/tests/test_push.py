@@ -457,8 +457,8 @@ async def test_aura_and_new_works_wait_for_the_evening_digest(
     await _settle(app)
     sent = len(apple.requests)
     await pusher.digests(evening + timedelta(days=1))
-    bodies = [dict(json.loads(r.content)) for r in apple.requests[sent:]]
-    assert all("alert" not in b["aps"] or "Aura" not in b["aps"]["alert"]["body"] for b in bodies)
+    next_day = [dict(json.loads(r.content)) for r in apple.requests[sent:]]
+    assert all("alert" not in b["aps"] or "Aura" not in b["aps"]["alert"]["body"] for b in next_day)
 
 
 def test_the_digest_follows_the_phone_clock() -> None:

@@ -12,7 +12,7 @@ from app.core.i18n import language_of, tr, use_language
 from tests.conftest import SignUp, upload_image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools" / "i18n"))
-import server_check
+import server_check  # type: ignore[import-not-found]
 
 
 def test_every_message_has_its_translations() -> None:
@@ -79,7 +79,7 @@ async def test_the_feed_explains_itself_in_the_language_of_the_app(client: Async
 def test_automatic_translation_keeps_what_must_not_change() -> None:
     """La traduction automatique (tools/i18n/translate.py) protège les emplacements, les noms et les espaces : on
     simule ici les réponses de DeepL, sans rien envoyer."""
-    import translate
+    import translate  # type: ignore[import-not-found]
 
     # Chaque emplacement part avec une valeur d'exemple, que DeepL place et accorde ; il revient tel quel.
     p = translate.protect(" published “%@”")

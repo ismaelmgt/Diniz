@@ -3,6 +3,7 @@ les Mentions (moi seul) ; retirer mon nom ; un son signalé pour ses droits est 
 
 import uuid
 from pathlib import Path
+from typing import Any
 
 from httpx import AsyncClient
 
@@ -22,7 +23,7 @@ async def _publish(
     sounds: list[dict[str, object]],
     key: str,
     **fields: object,
-) -> dict:
+) -> dict[str, Any]:
     """Une photo et ses pistes Son, publiées : l'œuvre telle que le serveur la rend."""
     photo = await _send(client, who, _jpeg(), "image/jpeg")
     draft_id = str(uuid.uuid4())

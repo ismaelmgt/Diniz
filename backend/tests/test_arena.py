@@ -189,8 +189,8 @@ async def test_the_arena_reads_the_meaning_of_works_and_pairs_by_theme(
     duels = await _arena(client, await sign_up("public"))
     assert len(duels) == 2
     for duel in duels:
-        titles = {e["content"]["title"] for e in duel["entries"]}
-        assert all("chat" in t for t in titles) or all("Voiture" in t for t in titles), titles
+        rivals = {e["content"]["title"] for e in duel["entries"]}
+        assert all("chat" in t for t in rivals) or all("Voiture" in t for t in rivals), rivals
 
 
 def test_with_meanings_an_older_work_of_the_artist_can_find_a_rival() -> None:

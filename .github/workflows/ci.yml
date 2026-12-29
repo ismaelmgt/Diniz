@@ -1,4 +1,4 @@
-# CI DINIZ — bloquante : chaque règle d'architecture (ADR 0001) est vérifiée ici.
+# CI DINIZ — bloquante : chaque règle d'architecture est vérifiée ici.
 name: CI
 
 on:
@@ -57,7 +57,8 @@ jobs:
 
   ios:
     name: iOS (compilation)
-    runs-on: macos-15
+    # Xcode 27 : l'app vise iOS 26, que l'Xcode par défaut de macos-15 (16.4) ne connaît pas.
+    runs-on: xcode-27
     defaults:
       run:
         working-directory: ios

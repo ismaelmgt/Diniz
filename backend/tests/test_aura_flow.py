@@ -1,3 +1,5 @@
+from typing import Any
+
 from httpx import AsyncClient
 
 from tests.conftest import SignUp, upload_image
@@ -184,7 +186,7 @@ async def test_set_my_aura_moves_through_zero(client: AsyncClient, sign_up: Sign
     content_id = await _publish(client, creator)
     url = f"/v1/contents/{content_id}/aura/mine"
 
-    async def set_to(points: int) -> dict[str, object]:
+    async def set_to(points: int) -> dict[str, Any]:
         r = await client.put(url, json={"points": points, "watched_ratio": 1}, headers=member)
         assert r.status_code == 200
         return dict(r.json())

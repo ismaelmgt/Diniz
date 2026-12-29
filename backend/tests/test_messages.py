@@ -293,12 +293,12 @@ async def test_edit_react_forward_and_report(
     ).status_code == 403
     assert (await client.delete(f"/v1/messages/{sent['id']}/reaction", headers=nora)).json()["reactions"] == []
 
-    other = await _open(client, lina, "sami")
+    with_sami = await _open(client, lina, "sami")
     forwarded = await client.post(
-        f"/v1/messages/{sent['id']}/forward", json={"conversation_ids": [other["id"]]}, headers=lina
+        f"/v1/messages/{sent['id']}/forward", json={"conversation_ids": [with_sami["id"]]}, headers=lina
     )
     assert [(m["text"], m["forwarded"]) for m in forwarded.json()] == [("Tu viens au tournage dimanche ?", True)]
-    assert [m["forwarded"] for m in await _thread(client, sami, other["id"])] == [True]
+    assert [m["forwarded"] for m in await _thread(client, sami, with_sami["id"])] == [True]
 
     reported = await client.post(f"/v1/messages/{sent['id']}/report", json={"reason": "harassment"}, headers=nora)
     assert reported.status_code == 201 and reported.json()["kind"] == "message"

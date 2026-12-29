@@ -38,19 +38,17 @@ public enum DinizGradient {
     public static let aube: [Color] = [Color(dinizHex: 0x3B2A9E), Color(dinizHex: 0x9B5FD6), Color(dinizHex: 0xE58FB8)]
     /// Bouton Aura avec libellé : variante plus profonde, texte blanc lisible (contraste ≥ 5:1).
     public static let aubeTexte: [Color] = [Color(dinizHex: 0x3B2A9E), Color(dinizHex: 0x6A3FC0), Color(dinizHex: 0xA04E9A)]
-    /// Mon don positif sur une œuvre : les crans du bouton Aura et la barre de la fiche ; dans l'écho, l'écusson
-    /// « + » d'une réponse qui soutient son œuvre. Rien d'autre.
+    /// Mon don positif sur une œuvre : les crans du bouton Aura et la barre de la fiche ; dans l'écho, l'écusson « + ».
     public static let positive: [Color] = [Color(dinizHex: 0x5BE7A9), Color(dinizHex: 0x0E9F6E)]
-    /// Mon don négatif sur une œuvre : les crans du bouton Aura (qui tournent à l'envers) et la barre de la fiche ;
-    /// dans l'écho, l'écusson « − » d'une réponse qui conteste son œuvre. Rien d'autre.
+    /// Mon don négatif sur une œuvre : les crans du bouton Aura (à l'envers) et la barre de la fiche ; dans l'écho, l'écusson « − ».
     public static let negative: [Color] = [Color(dinizHex: 0xFF8A8A), Color(dinizHex: 0xD62F45)]
 }
 
 public enum DinizFontFamily {
     /// Interface, chiffres, titres d'écran
-    public static let ui = String(localized: "Inter Tight")
+    public static let ui = "Inter Tight"
     /// Uniquement les titres d'œuvres
-    public static let oeuvre = String(localized: "Instrument Serif")
+    public static let oeuvre = "Instrument Serif"
 }
 
 public enum DinizSpacing {

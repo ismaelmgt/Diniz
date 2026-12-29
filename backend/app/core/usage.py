@@ -1,7 +1,7 @@
 """Ce que Diniz consomme des services payés à l'usage (Sightengine…), compté par Diniz lui-même, jour par jour (UTC).
 
-Le compte est gardé dans un petit fichier JSON à côté des médias, pour un seul processus (la machine du serveur) : l'app de
-modération le lit pour prévenir avant qu'un quota soit atteint. À passer dans la base quand le serveur en aura
+Le compte est gardé dans un petit fichier JSON à côté des médias, pour un seul processus (la machine du serveur) : l'app
+de modération le lit pour prévenir avant qu'un quota soit atteint. À passer dans la base quand le serveur en aura
 plusieurs.
 """
 

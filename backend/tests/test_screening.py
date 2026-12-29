@@ -374,7 +374,7 @@ async def test_a_throttled_request_is_tried_again(monkeypatch: pytest.MonkeyPatc
         return reply  # type: ignore[no-any-return]
 
     monkeypatch.setattr("urllib.request.urlopen", urlopen)
-    monkeypatch.setattr(sightengine.time, "sleep", lambda seconds: None)
+    monkeypatch.setattr("app.modules.screening.client.time.sleep", lambda seconds: None)
     scan = await ScreeningClient("essai", "secret", 5, rate=1000).scan([photo])
     assert scan is not None and scan.scores[photo]["nudity.erotica"] == 0.7
 
@@ -382,8 +382,8 @@ async def test_a_throttled_request_is_tried_again(monkeypatch: pytest.MonkeyPatc
 def test_sending_keeps_to_the_plan_rate(monkeypatch: pytest.MonkeyPatch) -> None:
     """Offres Free et Starter de Sightengine : une demande par seconde. Les envois prennent des créneaux espacés."""
     slept: list[float] = []
-    monkeypatch.setattr(sightengine.time, "monotonic", lambda: 100.0)
-    monkeypatch.setattr(sightengine.time, "sleep", slept.append)
+    monkeypatch.setattr("app.modules.screening.client.time.monotonic", lambda: 100.0)
+    monkeypatch.setattr("app.modules.screening.client.time.sleep", slept.append)
     pace = sightengine.Pace()
     for _ in range(3):
         pace.wait(1.0)

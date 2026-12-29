@@ -14,8 +14,8 @@ def _now() -> datetime:
 class WorkView(Base):
     """Une œuvre affichée à quelqu'un : surface, position, temps passé et part regardée.
 
-    C'est le futur jeu d'entraînement du modèle de recommandation (ARCHITECTURE section 5). Les dons d'aura, eux, sont déjà dans
-    le registre de l'aura : le modèle les relie aux visionnages par l'œuvre et le compte.
+    C'est le futur jeu d'entraînement du modèle de recommandation (ARCHITECTURE section 5). Les dons d'aura, eux, sont
+    déjà dans le registre de l'aura : le modèle les relie aux visionnages par l'œuvre et le compte.
     """
 
     __tablename__ = "signal_work_views"

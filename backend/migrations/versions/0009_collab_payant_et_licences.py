@@ -172,7 +172,6 @@ def upgrade() -> None:
         batch_op.create_index(batch_op.f("ix_licence_revenue_month"), ["month"], unique=False)
 
 
-
 def downgrade() -> None:
     with op.batch_alter_table("licence_revenue", schema=None) as batch_op:
         batch_op.drop_index(batch_op.f("ix_licence_revenue_month"))

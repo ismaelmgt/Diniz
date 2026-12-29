@@ -32,7 +32,7 @@ class DinizAndroidCorePlugin : Plugin<Project> {
 
 /**
  * Feature : bibliothèque Android + Compose + Hilt, branchée sur le Domain et le design system.
- * Une feature n'a pas le droit de dépendre de core:data ou core:network (ADR 0001).
+ * Une feature n'a pas le droit de dépendre de core:data ou core:network.
  */
 class DinizAndroidFeaturePlugin : Plugin<Project> {
     override fun apply(target: Project) = with(target) {

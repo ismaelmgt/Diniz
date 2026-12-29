@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exporte le contrat d'API (code-first, ADR 0001) dans api/openapi.json.
+"""Exporte le contrat d'API (code-first) dans api/openapi.json.
 
 Deux contrats : api/openapi.json, celui des apps publiques (iPhone et Android en génèrent leur client), sans les routes
 de l'équipe de modération (marquées `x-diniz-equipe`) ; api/openapi-moniteur.json, le contrat entier, pour le moniteur.

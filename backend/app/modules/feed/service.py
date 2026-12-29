@@ -134,8 +134,8 @@ def _why(slot: Slot, ranker: Ranker, mode: FeedMode, motive: Reason | None, hand
 class FeedService:
     """Compose les fils.
 
-    - Pour toi et Abonnements : classés par le modèle s'il répond, sinon par la formule personnalisée (ce que le lecteur a dit
-      lui-même : ses dons, ses abonnements, ses « pas pour moi »). Une œuvre déjà vue passe après les autres.
+    - Pour toi et Abonnements : classés par le modèle s'il répond, sinon par la formule personnalisée (ce que le lecteur
+      a dit lui-même : ses dons, ses abonnements, ses « pas pour moi »). Une œuvre déjà vue passe après les autres.
     - Récent : le même ordre pour tout le monde.
     Chaque œuvre servie à un compte est notée au journal (fil, place, raison, classement) : avec les vues et les dons,
     c'est le jeu sur lequel le modèle sera réentraîné.
@@ -289,9 +289,9 @@ class FeedService:
 
     # ------------------------------------------------------------ Pour toi
     async def for_you(self, limit: int, viewer: AccountOut, *, seed: int | None = None) -> list[FeedItem]:
-        """Toutes les œuvres récentes, classées par le don prévu (le modèle, sinon la formule personnalisée), avec les parts
-        d'exploration et de nouveaux créateurs fixées hors du classement. Une œuvre déjà vue ne revient qu'une fois
-        les nouveautés épuisées ; une œuvre à laquelle on a déjà donné de l'aura ne revient pas."""
+        """Toutes les œuvres récentes, classées par le don prévu (le modèle, sinon la formule personnalisée), avec les
+        parts d'exploration et de nouveaux créateurs fixées hors du classement. Une œuvre déjà vue ne revient qu'une
+        fois les nouveautés épuisées ; une œuvre à laquelle on a déjà donné de l'aura ne revient pas."""
         assert self._signals is not None
         st = self._st
         absent = await self._identity.absent_ids() | await self._follows.hidden_for(viewer.id)

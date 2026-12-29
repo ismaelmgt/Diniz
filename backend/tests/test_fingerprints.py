@@ -9,7 +9,7 @@ import wave
 from pathlib import Path
 
 import cv2
-import imageio_ffmpeg
+import imageio_ffmpeg  # type: ignore[import-untyped]
 import numpy as np
 from httpx import AsyncClient
 
@@ -125,27 +125,39 @@ def test_sound_found_in_an_excerpt_a_tempo_change_and_a_mix(tmp_path: Path) -> N
     assert hit is None or not hit.found
 
 
+def _described(picture: np.ndarray, at: float = 0.0) -> engine.ImageRef:
+    found = engine.describe("v1", picture, at=at)
+    assert found is not None
+    return found
+
+
+def _hit(table: engine.ImageTable, picture: np.ndarray) -> engine.ImageHit:
+    hit = table.search(picture)
+    assert hit is not None
+    return hit
+
+
 def test_image_found_cropped_mirrored_and_in_a_collage() -> None:
     original = _picture(1)
-    table = engine.ImageTable([engine.describe("v1", original)])
+    table = engine.ImageTable([_described(original)])
 
     cropped = cv2.resize(original[100:600, 150:800], None, fx=0.6, fy=0.6)
-    assert table.search(cropped).found
+    assert _hit(table, cropped).found
 
-    mirrored = table.search(cv2.flip(original, 1))
+    mirrored = _hit(table, cv2.flip(original, 1))
     assert mirrored.found and mirrored.mirrored
 
     board = np.full((1200, 1200, 3), 250, np.uint8)
     board[40:400, 40:520] = cv2.resize(original, (480, 360))
     board[640:1000, 640:1120] = cv2.resize(_picture(7), (480, 360))
-    assert table.search(board).found
+    assert _hit(table, board).found
 
     hit = table.search(_picture(9))
     assert hit is None or not hit.found
 
 
 def test_packing_keeps_the_fingerprint() -> None:
-    refs = [engine.describe("v1", _picture(1)), engine.describe("v1", _picture(2), at=2.0)]
+    refs = [_described(_picture(1)), _described(_picture(2), at=2.0)]
     back = engine.unpack_images("v1", engine.pack_images(refs))
     assert [r.at for r in back] == [0.0, 2.0]
     assert all(np.array_equal(a.descriptors, b.descriptors) for a, b in zip(refs, back, strict=True))

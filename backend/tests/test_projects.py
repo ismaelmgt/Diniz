@@ -1,5 +1,7 @@
 """Projets ouverts : rôles, candidatures, invitations, conversation d'équipe, profil pro et collaborations."""
 
+from typing import Any
+
 import pytest
 from httpx import AsyncClient
 
@@ -18,7 +20,7 @@ def sign_up(client: AsyncClient, sign_up: SignUp) -> SignUp:
     return _pro
 
 
-async def _project(client: AsyncClient, owner: dict[str, str]) -> dict[str, object]:
+async def _project(client: AsyncClient, owner: dict[str, str]) -> dict[str, Any]:
     response = await client.post(
         "/v1/projects",
         json={
@@ -175,7 +177,7 @@ async def test_a_project_needs_a_title_named_roles_and_dates_in_order(client: As
 async def test_a_declined_application_waits_before_coming_back(client: AsyncClient, sign_up: SignUp) -> None:
     lina, nora = await sign_up("lina"), await sign_up("nora")
     project = await _project(client, lina)
-    montage = next(r for r in project["roles"] if r["name"] == "Montage")  # type: ignore[union-attr]
+    montage = next(r for r in project["roles"] if r["name"] == "Montage")
     path = f"/v1/projects/{project['id']}"
     sample = await upload_image(client, nora)
     await client.post(f"{path}/roles/{montage['id']}/apply", json={"sample_media_id": sample}, headers=nora)
@@ -418,7 +420,7 @@ async def test_talents_for_my_free_roles_and_richer_cards(client: AsyncClient, s
 async def test_closing_withdraws_what_is_pending_and_nobody_joins_after(client: AsyncClient, sign_up: SignUp) -> None:
     lina, nora, sami = await sign_up("lina"), await sign_up("nora"), await sign_up("sami")
     project = await _project(client, lina)
-    roles = [r for r in project["roles"] if not r["member_handle"]]  # type: ignore[index, union-attr]
+    roles = [r for r in project["roles"] if not r["member_handle"]]
     path = f"/v1/projects/{project['id']}"
     await client.post(f"{path}/roles/{roles[1]['id']}/invite", json={"handle": "nora"}, headers=lina)
     await client.post(f"{path}/roles/{roles[2]['id']}/apply", json={}, headers=sami)
@@ -437,7 +439,7 @@ async def test_one_place_per_person_in_a_project(client: AsyncClient, sign_up: S
     lina, nora = await sign_up("lina"), await sign_up("nora")
     project = await _project(client, lina)
     path = f"/v1/projects/{project['id']}"
-    musique = [r for r in project["roles"] if r["name"] == "Musique"]  # type: ignore[index, union-attr]
+    musique = [r for r in project["roles"] if r["name"] == "Musique"]
     # Nora candidate à deux rôles ; acceptée sur l'un, l'autre lui est fermé.
     await client.post(f"{path}/roles/{musique[0]['id']}/apply", json={}, headers=nora)
     await client.post(f"{path}/roles/{musique[1]['id']}/apply", json={}, headers=nora)
@@ -445,7 +447,7 @@ async def test_one_place_per_person_in_a_project(client: AsyncClient, sign_up: S
     assert (await client.post(f"/v1/projects/applications/{first['id']}/accept", headers=lina)).status_code == 200
     assert (await client.post(f"/v1/projects/applications/{second['id']}/accept", headers=lina)).status_code == 409
     # Membre, elle ne candidate plus à un autre rôle du projet.
-    montage = next(r for r in project["roles"] if r["name"] == "Montage")  # type: ignore[union-attr]
+    montage = next(r for r in project["roles"] if r["name"] == "Montage")
     again = await client.post(f"{path}/roles/{montage['id']}/apply", json={}, headers=nora)
     assert again.status_code == 409
     held = [r["name"] for r in (await client.get(path, headers=lina)).json()["roles"] if r["member_handle"] == "nora"]
@@ -455,7 +457,7 @@ async def test_one_place_per_person_in_a_project(client: AsyncClient, sign_up: S
 async def test_an_invitation_needs_a_collab_profile_to_be_accepted(client: AsyncClient, sign_up: SignUp) -> None:
     lina, nora = await sign_up("lina"), await sign_up("nora")
     project = await _project(client, lina)
-    role = next(r for r in project["roles"] if r["name"] == "Montage")  # type: ignore[union-attr]
+    role = next(r for r in project["roles"] if r["name"] == "Montage")
     await client.post(f"/v1/projects/{project['id']}/roles/{role['id']}/invite", json={"handle": "nora"}, headers=lina)
     invitation = (await client.get("/v1/projects/invitations", headers=nora)).json()[0]
     await client.put("/v1/pro/status", json={"enabled": False}, headers=nora)
@@ -467,7 +469,7 @@ async def test_project_steps_reach_the_activity(client: AsyncClient, sign_up: Si
     lina, nora, sami = await sign_up("lina"), await sign_up("nora"), await sign_up("sami")
     project = await _project(client, lina)
     path = f"/v1/projects/{project['id']}"
-    musique = [r for r in project["roles"] if r["name"] == "Musique"]  # type: ignore[index, union-attr]
+    musique = [r for r in project["roles"] if r["name"] == "Musique"]
 
     async def kinds(who: dict[str, str]) -> list[tuple[str, str, str]]:
         rows = (await client.get("/v1/me/notifications", headers=who)).json()

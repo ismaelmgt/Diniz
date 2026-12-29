@@ -64,9 +64,9 @@ object DinizGradient {
     val aube = listOf(Color(0xFF3B2A9E), Color(0xFF9B5FD6), Color(0xFFE58FB8))
     /** Bouton Aura avec libellé : variante plus profonde, texte blanc lisible (contraste ≥ 5:1). */
     val aubeTexte = listOf(Color(0xFF3B2A9E), Color(0xFF6A3FC0), Color(0xFFA04E9A))
-    /** Mon don positif sur une œuvre : les crans du bouton Aura et la barre de la fiche. Rien d'autre. */
+    /** Mon don positif sur une œuvre : les crans du bouton Aura et la barre de la fiche ; dans l'écho, l'écusson « + ». */
     val positive = listOf(Color(0xFF5BE7A9), Color(0xFF0E9F6E))
-    /** Mon don négatif sur une œuvre : les crans du bouton Aura (qui tournent à l'envers) et la barre de la fiche. Rien d'autre. */
+    /** Mon don négatif sur une œuvre : les crans du bouton Aura (à l'envers) et la barre de la fiche ; dans l'écho, l'écusson « − ». */
     val negative = listOf(Color(0xFFFF8A8A), Color(0xFFD62F45))
 }
 

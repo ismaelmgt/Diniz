@@ -1,11 +1,13 @@
 """Œuvre : texte long, carrousel, crédits, modification, suppression, retrait de don, donateurs publics."""
 
+from typing import Any
+
 from httpx import AsyncClient
 
 from tests.conftest import SignUp, upload_image
 
 
-async def _publish(client: AsyncClient, who: dict[str, str], text: str, extra: int = 0) -> dict[str, object]:
+async def _publish(client: AsyncClient, who: dict[str, str], text: str, extra: int = 0) -> dict[str, Any]:
     first = await upload_image(client, who)
     others = [await upload_image(client, who, (10 * i, 20, 30)) for i in range(extra)]
     response = await client.post(

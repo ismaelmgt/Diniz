@@ -3,8 +3,8 @@
 Essayé le 28 nov. 2026 avec la clé gratuite (prototypage : 25 téléchargements une seule fois, pas de mise en ligne).
 Chercher et écouter ne coûtent rien ; seul le téléchargement, au moment de fabriquer une publication, compte.
 La clé reste sur le serveur (jamais dans les apps) ; chaque appel porte un identifiant anonyme de l'utilisateur
-(`x-partner-user-id`), jamais son nom ni son adresse. Les appels passent par httpx : depuis la machine du serveur, la protection
-anti-robots d'Epidemic (Fastly) renvoie une page « Client Challenge » aux requêtes d'urllib.
+(`x-partner-user-id`), jamais son nom ni son adresse. Les appels passent par httpx : depuis la machine du serveur, la
+protection anti-robots d'Epidemic (Fastly) renvoie une page « Client Challenge » aux requêtes d'urllib.
 """
 
 import hashlib

@@ -118,14 +118,15 @@ class Settings(BaseSettings):
     authorities_contact_email: str = ""  # pour les autorités des États membres, la Commission et le Comité
     contact_languages: list[str] = ["fr", "en"]
 
-    # Appels audio : le relais TURN de secours (coturn sur la machine du serveur, `use-auth-secret`), son nom d'hôte public et le
-    # secret partagé avec coturn, dans backend/.env. Vides : aucun
-    # serveur ICE n'est donné, l'appel ne passe qu'en réseau local. Jamais de STUN public d'un tiers.
+    # Appels audio : le relais TURN de secours (coturn sur la machine du serveur, `use-auth-secret`), son nom d'hôte
+    # public et le secret partagé avec coturn, dans backend/.env. Vides : aucun serveur ICE n'est donné, l'appel ne
+    # passe qu'en réseau local. Jamais de STUN public d'un tiers.
     turn_host: str = ""
     turn_secret: SecretStr = SecretStr("")
     # 3478 d'ordinaire ; un autre si ce port est déjà pris sur la machine du serveur.
     turn_port: int = 3478
-    # Les directs : le serveur LiveKit (sur la machine du serveur) et ses clés, dans backend/.env. Vides : les directs sont fermés.
+    # Les directs : le serveur LiveKit (sur la machine du serveur) et ses clés, dans backend/.env. Vides : les directs
+    # sont fermés.
     livekit_url: str = ""
     livekit_api_key: str = ""
     livekit_api_secret: SecretStr = SecretStr("")

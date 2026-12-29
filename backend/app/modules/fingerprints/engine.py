@@ -18,9 +18,10 @@ import subprocess
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Any
 
 import cv2
-import imageio_ffmpeg
+import imageio_ffmpeg  # type: ignore[import-untyped]
 import numpy as np
 
 ENGINE_VERSION = "v1"
@@ -155,7 +156,7 @@ class SoundTable:
             self.table[code].append((ref, t))
 
     def search(self, codes: np.ndarray, times: np.ndarray) -> SoundHit | None:
-        offsets: dict[str, Counter] = defaultdict(Counter)
+        offsets: dict[str, Counter[int]] = defaultdict(Counter)
         for code, tq in zip(codes.tolist(), times.tolist(), strict=True):
             for ref, tr in self.table.get(code, ()):
                 offsets[ref][tr - tq] += 1
@@ -196,8 +197,8 @@ def search_sound(table: SoundTable, path: Path) -> SoundHit | None:
 
 
 # ------------------------------------------------------------------------------------------------ image
-ORB_REF = cv2.ORB_create(nfeatures=1500, scaleFactor=1.2, nlevels=10)
-ORB_QUERY = cv2.ORB_create(nfeatures=4000, scaleFactor=1.2, nlevels=10)
+ORB_REF = cv2.ORB.create(nfeatures=1500, scaleFactor=1.2, nlevels=10)
+ORB_QUERY = cv2.ORB.create(nfeatures=4000, scaleFactor=1.2, nlevels=10)
 IMAGE_MIN_INLIERS = 25
 FRAME_EVERY = 2.0  # une image toutes les 2 s dans une vidéo
 FRAMES_MAX = 60
@@ -225,7 +226,7 @@ def describe(ref: str, image: np.ndarray, at: float = 0.0) -> ImageRef | None:
     kp, des = ORB_REF.detectAndCompute(gray, None)
     if des is None or len(kp) < 10:
         return None
-    return ImageRef(ref, at, np.float32([k.pt for k in kp]), des, (gray.shape[1], gray.shape[0]))
+    return ImageRef(ref, at, np.asarray([k.pt for k in kp], np.float32), des, (gray.shape[1], gray.shape[0]))
 
 
 def read_image(path: Path) -> np.ndarray | None:
@@ -290,7 +291,7 @@ def _plausible(h_matrix: np.ndarray | None, ref_size: tuple[int, int], query_siz
     if h_matrix is None or not np.all(np.isfinite(h_matrix)):
         return False
     w, h = ref_size
-    corners = np.float32([[0, 0], [w, 0], [w, h], [0, h]]).reshape(-1, 1, 2)
+    corners = np.asarray([[0, 0], [w, 0], [w, h], [0, h]], np.float32).reshape(-1, 1, 2)
     try:
         quad = cv2.perspectiveTransform(corners, h_matrix).reshape(-1, 2).astype(np.float32)
     except cv2.error:
@@ -302,7 +303,7 @@ def _plausible(h_matrix: np.ndarray | None, ref_size: tuple[int, int], query_siz
     if area < 0.02 * qw * qh or area > 60 * qw * qh:
         return False
     det = np.linalg.det(h_matrix[:2, :2])
-    return 0.002 < abs(det) < 400 and abs(h_matrix[2, 0]) < 0.002 and abs(h_matrix[2, 1]) < 0.002
+    return bool(0.002 < abs(det) < 400 and abs(h_matrix[2, 0]) < 0.002 and abs(h_matrix[2, 1]) < 0.002)
 
 
 @dataclass
@@ -371,7 +372,7 @@ class ImageTable:
             if len(good) < 8:
                 continue
             src = ref.points[[m.queryIdx for m in good]].reshape(-1, 1, 2)
-            dst = np.float32([kp[m.trainIdx].pt for m in good]).reshape(-1, 1, 2)
+            dst = np.asarray([kp[m.trainIdx].pt for m in good], np.float32).reshape(-1, 1, 2)
             h_matrix, mask = cv2.findHomography(src, dst, cv2.RANSAC, 6.0)
             inliers = int(mask.sum()) if mask is not None else 0
             if inliers and not _plausible(h_matrix, ref.size, (qw, qh)):
@@ -384,7 +385,8 @@ class ImageTable:
 # ------------------------------------------------------------------------------------------------ stockage
 def pack(arrays: dict[str, np.ndarray]) -> bytes:
     buffer = io.BytesIO()
-    np.savez_compressed(buffer, **arrays)
+    named: dict[str, Any] = dict(arrays)
+    np.savez_compressed(buffer, **named)
     return buffer.getvalue()
 
 

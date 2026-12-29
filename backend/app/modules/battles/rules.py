@@ -124,8 +124,8 @@ def arena_pairs(
     Avec `meaning_min`, deux œuvres ne se rencontrent que si leurs sens sont assez proches (même thème). Chaque artiste
     entre alors avec ses `ARENA_WORKS_PER_ARTIST` dernières œuvres : la plus récente qui a une rivale de même thème est
     choisie. Une œuvre dont le sens n'est pas encore lu attend, et un artiste sans aucune rivale de même thème aussi :
-    mieux vaut moins de duels que des duels au hasard. Le choix de l'adversaire passera ensuite par le modèle de recommandation (duels serrés et
-    qui feront réagir) quand une mesure sur les duels enregistrés l'aura justifié."""
+    mieux vaut moins de duels que des duels au hasard. Le choix de l'adversaire passera ensuite par le modèle de
+    recommandation (duels serrés et qui feront réagir) quand une mesure sur les duels enregistrés l'aura justifié."""
     per_artist = 1 if meaning_min is None else ARENA_WORKS_PER_ARTIST
     works: dict[uuid.UUID, list[Candidate]] = {}  # par artiste, les plus récentes d'abord ; l'ordre suit les candidats
     for c in candidates:

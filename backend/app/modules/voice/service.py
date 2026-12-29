@@ -131,8 +131,8 @@ class VoiceService:
     # ------------------------------------------------------------------ serveurs ICE
 
     def ice(self, me: AccountOut) -> IceOut:
-        """Le relais de la machine du serveur (coturn), avec des identifiants valables une heure ; sans réglages, aucun serveur :
-        jamais de STUN public d'un tiers, qui verrait les adresses."""
+        """Le relais de la machine du serveur (coturn), avec des identifiants valables une heure ; sans réglages, aucun
+        serveur : jamais de STUN public d'un tiers, qui verrait les adresses."""
         ttl = int(rules.TURN_TTL.total_seconds())
         secret = self._settings.turn_secret.get_secret_value()
         host = self._settings.turn_host.strip()

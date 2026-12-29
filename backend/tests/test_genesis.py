@@ -2,6 +2,7 @@
 
 import uuid
 from datetime import UTC, datetime, timedelta
+from typing import Any
 
 import pytest
 from httpx import AsyncClient
@@ -20,7 +21,7 @@ async def _genesis(client: AsyncClient, who: dict[str, str], title: str = "Respi
     return str(r.json()["id"])
 
 
-async def _fragment(client: AsyncClient, who: dict[str, str], genesis_id: str, note: str = "") -> dict:
+async def _fragment(client: AsyncClient, who: dict[str, str], genesis_id: str, note: str = "") -> dict[str, Any]:
     media = await upload_image(client, who)
     r = await client.post(f"/v1/me/geneses/{genesis_id}/fragments", json={"media_id": media, "note": note}, headers=who)
     assert r.status_code == 201, r.text
@@ -123,7 +124,7 @@ async def test_a_simple_story_tells_no_work_and_is_gone_after_a_day(
     yanis, maya = await sign_up("yanis"), await sign_up("maya")
     await client.put("/v1/creators/yanis/following", headers=maya)
 
-    async def simple() -> dict:
+    async def simple() -> dict[str, Any]:
         media_id = await upload_image(client, yanis)
         response = await client.post("/v1/me/stories", json={"media_id": media_id}, headers=yanis)
         assert response.status_code == 201, response.text

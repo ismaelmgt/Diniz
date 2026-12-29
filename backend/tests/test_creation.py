@@ -3,13 +3,14 @@
 import io
 import uuid
 from pathlib import Path
+from typing import Any
 
 from httpx import AsyncClient
 from PIL import Image, ImageDraw, ImageStat
 
 from app.core.config import Settings
 from app.core.db import Database
-from tests.conftest import SignUp
+from tests.conftest import SignUp, pixel
 from tests.test_drafts import _jpeg, _save, _send, _tick
 from tests.test_sound_mixer import _tone
 
@@ -23,7 +24,7 @@ PAGE = {
 
 async def _publish(
     client: AsyncClient, who: dict[str, str], database: Database, settings: Settings, **fields: object
-) -> dict:
+) -> dict[str, Any]:
     draft_id = str(uuid.uuid4())
     draft = await _save(client, who, draft_id, **fields)
     published = await client.post(f"/v1/drafts/{draft_id}/publish", json={"key": f"cle-{draft_id[:8]}"}, headers=who)
@@ -51,7 +52,7 @@ async def test_a_text_page_stays_real_text_with_a_cover(
     assert work["page"] == {**PAGE, "paper": "#1E2A44"} and work["remix_open"] is True
     assert (work["media"]["width"], work["media"]["height"]) == (1080, 1350) and len(work["gallery"]) == 1
     cover = _stored(settings, work["media"]["url"])
-    assert max(abs(a - b) for a, b in zip(cover.getpixel((8, 8)), (30, 42, 68), strict=True)) < 6
+    assert max(abs(a - b) for a, b in zip(pixel(cover, (8, 8)), (30, 42, 68), strict=True)) < 6
 
     # Une œuvre ordinaire n'a ni page ni remix ouvert.
     photo = await _send(client, ana, _jpeg(), "image/jpeg")

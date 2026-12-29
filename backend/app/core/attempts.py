@@ -4,7 +4,8 @@ On compte les essais de la machine qui essaie : par son adresse, et par le coupl
 tape cinq faux mots de passe sur ton identifiant se freine lui-même ; toi, tu te connectes toujours depuis ton
 téléphone. Un frein large par identifiant (toutes adresses confondues) ne joue que sous une vraie attaque.
 
-Gardé en mémoire, pour un seul processus (la machine du serveur) : à passer dans Redis quand le serveur en aura plusieurs.
+Gardé en mémoire, pour un seul processus (la machine du serveur) : à passer dans Redis quand le serveur en aura
+plusieurs.
 """
 
 from collections import deque

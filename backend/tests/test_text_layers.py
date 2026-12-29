@@ -10,6 +10,7 @@ from pydantic import ValidationError
 
 from app.modules.media.render import probe_video, render_image, render_video, text_overlay
 from app.modules.media.schemas import MediaEdit, TextLayer
+from tests.conftest import pixel
 
 
 def _photo(path: Path, color: tuple[int, int, int] = (30, 60, 90)) -> Path:
@@ -20,15 +21,16 @@ def _photo(path: Path, color: tuple[int, int, int] = (30, 60, 90)) -> Path:
 def test_overlay_puts_the_text_where_it_was_placed() -> None:
     layer = text_overlay(400, 500, [TextLayer(text="Premier jour", x=0.5, y=0.2, size=0.1)])
     alpha = layer.getchannel("A")
-    assert alpha.getbbox() is not None
-    left, top, right, bottom = alpha.getbbox()
+    box = alpha.getbbox()
+    assert box is not None
+    left, top, right, bottom = box
     assert top < 150 and bottom < 200  # en haut, là où il a été posé
     assert left > 20 and right < 380
 
 
 def test_banner_draws_its_background_and_readable_ink() -> None:
     layer = text_overlay(400, 400, [TextLayer(text="Ouvert", style="bandeau", color="#FFFFFF", size=0.1)])
-    colors = {c for _, c in layer.getcolors(400 * 400) or []}
+    colors = {c for _, c in layer.getcolors(400 * 400) or [] if isinstance(c, tuple)}
     assert (255, 255, 255, 255) in colors  # le fond du bandeau
     assert any(c[3] == 255 and c[0] < 60 for c in colors)  # l'encre noire, lisible sur le blanc
 
@@ -81,7 +83,7 @@ async def test_video_is_published_with_its_text(tmp_path: Path) -> None:
         check=True,
     )
     with Image.open(frame) as image:
-        assert image.convert("RGB").getpixel((160, 120))[0] > 200  # le bandeau blanc, au centre d'une vidéo noire
+        assert pixel(image.convert("RGB"), (160, 120))[0] > 200  # le bandeau blanc, au centre d'une vidéo noire
     assert not list(tmp_path.glob("out.texte*.png"))  # les calques provisoires sont effacés
 
 
@@ -156,7 +158,7 @@ async def test_a_text_on_a_video_can_last_only_a_while(tmp_path: Path) -> None:
             check=True,
         )
         with Image.open(frame) as image:
-            return int(image.convert("RGB").getpixel((160, 120))[0])
+            return int(pixel(image.convert("RGB"), (160, 120))[0])
 
     assert centre(0.5) < 60 and centre(1.5) > 200 and centre(2.5) < 60
 

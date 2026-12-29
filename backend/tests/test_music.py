@@ -11,7 +11,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-import imageio_ffmpeg
+import imageio_ffmpeg  # type: ignore[import-untyped]
 import pytest
 from httpx import AsyncClient
 from pydantic import SecretStr
@@ -79,7 +79,7 @@ def music_server(tmp_path: Path) -> Iterator[str]:
 
         def do_GET(self) -> None:
             url = urlparse(self.path)
-            base = f"http://127.0.0.1:{self.server.server_address[1]}"
+            base = f"http://127.0.0.1:{self.connection.getsockname()[1]}"
             if url.path.startswith("/v0/"):
                 EPIDEMIC_CALLS.append(
                     (url.path, self.headers.get("Authorization") or "", self.headers.get("x-partner-user-id") or "")

@@ -79,7 +79,7 @@ def test_work_cap_is_five_points_in_one_direction() -> None:
     assert rules.work_gift_problem(3, 3) == "Il te reste 2 points à donner à cette œuvre."
     assert rules.work_gift_problem(4, 2) == "Il te reste 1 point à donner à cette œuvre."
     assert rules.work_gift_problem(5, 1) == "Tu as déjà donné 5 points à cette œuvre, le maximum."
-    assert rules.work_gift_problem(2, -1) is not None and "autre sens" in rules.work_gift_problem(2, -1)
+    assert "autre sens" in (rules.work_gift_problem(2, -1) or "")
     assert rules.work_gift_problem(0, 0) is not None
 
 

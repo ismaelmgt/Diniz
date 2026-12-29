@@ -70,7 +70,7 @@ class SmtpMailer:
             message.set_content(body)
             if html:
                 message.add_alternative(html, subtype="html")
-                html_part = message.get_payload()[-1]
+                *_, html_part = message.iter_parts()
                 for name, data in (images or {}).items():
                     html_part.add_related(data, "image", "png", cid=f"<{name}>", filename=f"{name}.png")
             try:

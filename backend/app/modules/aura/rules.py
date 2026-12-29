@@ -3,7 +3,7 @@
 Aucune entrée-sortie ici : ni base, ni réseau, ni FastAPI (contrat import-linter).
 """
 
-from collections.abc import Callable, Hashable, Iterable, Mapping
+from collections.abc import Callable, Hashable, Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from math import log1p
 
@@ -155,7 +155,7 @@ def is_relentless(negative_weeks: set[int], to_target: int, negatives: int) -> b
     return to_target / negatives > RELENTLESS_SHARE
 
 
-def campaign_givers(gifts: list[tuple[Hashable, float]], period_hours: float = 7 * 24.0) -> set[Hashable]:
+def campaign_givers[K: Hashable](gifts: Sequence[tuple[K, float]], period_hours: float = 7 * 24.0) -> set[K]:
     """Les donneurs d'une campagne synchrone dans une période : `gifts` = (donneur, heure du don dans la période).
 
     Vide si la fenêtre de 7 h la plus dense compte moins de 8 dons, ou n'est pas 4 fois plus dense que le hasard.
@@ -174,7 +174,7 @@ def campaign_givers(gifts: list[tuple[Hashable, float]], period_hours: float = 7
     return {giver for giver, _ in ordered[first : last + 1]}
 
 
-def is_coordinated(giver: Hashable, weekly_gifts: list[list[tuple[Hashable, float]]]) -> bool:
+def is_coordinated[K: Hashable](giver: K, weekly_gifts: Sequence[Sequence[tuple[K, float]]]) -> bool:
     """Pris dans deux campagnes synchrones au moins sur les 7 dernières semaines (une liste de dons par semaine)."""
     return sum(giver in campaign_givers(week) for week in weekly_gifts[:CAMPAIGN_WEEKS]) >= 2
 

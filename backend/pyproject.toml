@@ -1,7 +1,7 @@
 [project]
 name = "diniz-backend"
 version = "0.1.0"
-description = "Backend DINIZ — FastAPI, modules api → service → repository (ADR 0001)"
+description = "Backend DINIZ — FastAPI, modules api → service → repository"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "fastapi>=0.115",
@@ -55,7 +55,7 @@ asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 testpaths = ["tests"]
 
-# Frontières vérifiées par la CI (ADR 0001).
+# Frontières vérifiées par la CI.
 [tool.importlinter]
 root_package = "app"
 include_external_packages = true

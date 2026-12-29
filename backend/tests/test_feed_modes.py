@@ -2,6 +2,7 @@
 (le même pour tous) ; chaque œuvre dit pourquoi elle est là, et chaque œuvre servie est notée au journal."""
 
 from datetime import UTC, datetime
+from typing import Any
 
 from httpx import AsyncClient
 from sqlalchemy import select
@@ -22,13 +23,13 @@ async def _publish(client: AsyncClient, creator: dict[str, str], title: str, dom
     return str(response.json()["id"])
 
 
-async def _feed(client: AsyncClient, path: str, who: dict[str, str] | None = None) -> list[dict]:
+async def _feed(client: AsyncClient, path: str, who: dict[str, str] | None = None) -> list[dict[str, Any]]:
     response = await client.get(f"/v1/feed/{path}", headers=who or {})
     assert response.status_code == 200, response.text
     return list(response.json())
 
 
-def _titles(feed: list[dict]) -> list[str]:
+def _titles(feed: list[dict[str, Any]]) -> list[str]:
     return [i["content"]["title"] for i in feed]
 
 

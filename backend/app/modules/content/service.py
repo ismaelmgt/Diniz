@@ -731,7 +731,7 @@ class ContentService:
         found = await self._contents.page(content_id)
         if found is None:
             return []
-        first = PageIn(layout=found.layout, paper=found.paper, heading=found.heading, body=found.body)  # type: ignore[arg-type]
+        first = PageIn(layout=found.layout, paper=found.paper, heading=found.heading, body=found.body)
         return [first, *(PageIn.model_validate(p) for p in json.loads(found.more_json or "[]"))]
 
     async def _stamps(self, content: Content) -> list[SoundStampOut] | None:

@@ -16,7 +16,7 @@ android {
     }
 }
 
-// Client généré à chaque compilation depuis le contrat (code-first, ADR 0001).
+// Client généré à chaque compilation depuis le contrat (code-first).
 val generatedDir = layout.buildDirectory.dir("generated/openapi")
 
 openApiGenerate {

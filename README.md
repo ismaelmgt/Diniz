@@ -237,6 +237,8 @@ adresse d'exemple.
 cd backend
 uv run pytest -q          # tests
 uv run lint-imports       # frontières entre modules
+uv run mypy               # types
+uv run ruff check . && uv run ruff format --check .   # style et format
 uv run python ../tools/export_openapi.py --check   # contrat d'API à jour
 ```
 
@@ -247,9 +249,9 @@ Résultats obtenus le 29 décembre 2026, sur macOS :
 | Tests du serveur | ✅ 573 réussis |
 | Frontières entre modules | ✅ 11 règles sur 11 |
 | Contrat d'API à jour | ✅ |
-| Types (`mypy` strict) | ⚠️ 95 erreurs, dont 79 dans les tests |
-| Style (`ruff`) | ⚠️ 12 lignes trop longues, 5 fichiers à reformater |
-| Fichiers de design générés | ⚠️ 2 couleurs ajoutées à la main, à reporter dans `design/tokens.json` |
+| Types (`mypy` strict) | ✅ aucune erreur dans 356 fichiers |
+| Style et format (`ruff`) | ✅ |
+| Fichiers de design générés | ✅ à jour |
 
 Les tests utilisent une base en mémoire et n'appellent aucun service payant. Ils passent surtout par l'API, comme le ferait une app :
 créer un compte, publier, signaler, décider, contester.
@@ -270,8 +272,7 @@ créer un compte, publier, signaler, décider, contester.
 ## 10. Limites connues
 
 - L'app Android n'est pas publiée sur Google Play.
-- Trois contrôles ne sont pas encore au vert : types, style et fichiers de design (voir plus haut).
-- L'intégration continue est écrite dans `.github/workflows/ci.yml`, mais elle n'a jamais tourné.
+- L'intégration continue (`.github/workflows/ci.yml`) compile les apps, mais ne lance pas encore les tests Android.
 - Le frein aux essais répétés est gardé en mémoire : il est prévu pour un seul processus serveur.
 - Quatre langues sont relues (français, anglais, espagnol, arabe). Les autres traductions restent à faire relire.
 - L'app iPhone n'a pas de tests automatisés, et l'app Android en a 56. L'essentiel des tests porte sur le serveur.

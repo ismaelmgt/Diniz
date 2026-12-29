@@ -1848,8 +1848,8 @@ _RIGHT_TO_LEFT = frozenset({"ar", "he", "fa", "ur"})
 
 
 def _isolated(text: str) -> str:
-    """Un texte cité dans une phrase de l'app (« أنت: Je vous envoie trois essais ce soir. ») : de droite à gauche, il est
-    isolé (U+2068…U+2069) pour garder son propre sens ; sinon son point final passe au mauvais bout de la ligne."""
+    """Un texte cité dans une phrase de l'app (« أنت: Je vous envoie trois essais ce soir. ») : de droite à gauche, il
+    est isolé (U+2068…U+2069) pour garder son propre sens ; sinon son point final passe au mauvais bout de la ligne."""
     if current_language().split("-")[0] in _RIGHT_TO_LEFT:
         return f"\u2068{text}\u2069"
     return text

@@ -47,8 +47,6 @@ def test_compose_without_exploration_is_the_ranking() -> None:
     assert order == [c.content_id for c in reversed(cands)]
 
 
-
-
 def test_reacting_counts_the_same_whether_for_or_against() -> None:
     sam, nora = uuid.uuid4(), uuid.uuid4()
     work = Candidate(uuid.uuid4(), sam, plus=0.0, minus=0.0, new_creator=False, domain="musique")

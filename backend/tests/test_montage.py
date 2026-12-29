@@ -10,6 +10,7 @@ from pydantic import ValidationError
 
 from app.modules.media.montage import ClipSource, LayerSource, SoundSource, render_montage
 from app.modules.media.schemas import MediaEdit, MediaKind, Montage, MontageClip, MontageLayer, MontageText
+from tests.conftest import pixel
 
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
 
@@ -63,10 +64,10 @@ async def test_clips_are_put_end_to_end_in_a_vertical_video(tmp_path: Path) -> N
     assert 3.7 < facts.duration < 4.4  # deux secondes de vidéo, puis deux de photo
     assert facts.has_audio
     first = _frame(out, 0.5, tmp_path / "a.png")
-    assert first.getpixel((540, 960))[0] > 180  # la vidéo rouge, entière au milieu
-    assert first.getpixel((540, 40))[0] > 150  # sur sa couleur dominante, pas sur du noir
+    assert pixel(first, (540, 960))[0] > 180  # la vidéo rouge, entière au milieu
+    assert pixel(first, (540, 40))[0] > 150  # sur sa couleur dominante, pas sur du noir
     second = _frame(out, 3.2, tmp_path / "b.png")
-    assert second.getpixel((540, 960))[2] > 150  # puis la photo bleue
+    assert pixel(second, (540, 960))[2] > 150  # puis la photo bleue
     assert not (tmp_path / "montage.montage").exists()  # le dossier de travail est effacé
 
 
@@ -103,13 +104,13 @@ async def test_layers_texts_and_sound_appear_at_their_moment(tmp_path: Path) -> 
     )
     assert (facts.width, facts.height) == (1080, 1920) and facts.has_audio
     before = _frame(out, 0.5, tmp_path / "t0.png")
-    assert before.getpixel((540, 480))[1] < 60  # rien encore par-dessus
+    assert pixel(before, (540, 480))[1] < 60  # rien encore par-dessus
     during = _frame(out, 1.5, tmp_path / "t1.png")
-    assert during.getpixel((540, 480))[1] > 200  # l'élément vert, en haut
-    assert during.getpixel((540, 1440))[0] < 60  # le texte n'est pas encore là
+    assert pixel(during, (540, 480))[1] > 200  # l'élément vert, en haut
+    assert pixel(during, (540, 1440))[0] < 60  # le texte n'est pas encore là
     later = _frame(out, 3.0, tmp_path / "t2.png")
-    assert later.getpixel((540, 480))[1] < 60  # l'élément est parti
-    assert later.getpixel((400, 1440))[0] > 200  # le bandeau blanc, en bas
+    assert pixel(later, (540, 480))[1] < 60  # l'élément est parti
+    assert pixel(later, (400, 1440))[0] > 200  # le bandeau blanc, en bas
 
 
 def test_a_montage_needs_a_clip_and_coherent_moments() -> None:
@@ -158,8 +159,8 @@ async def test_sound_pieces_cut_from_one_file_and_a_turned_layer(tmp_path: Path)
     )
     assert facts.has_audio and 3.7 < facts.duration < 4.4
     frame = _frame(out, 1.0, tmp_path / "r.png")
-    assert frame.getpixel((540, 960 - 200))[1] > 200  # debout : du vert au-dessus du centre
-    assert frame.getpixel((540 - 200, 960))[1] < 60  # et plus rien sur le côté
+    assert pixel(frame, (540, 960 - 200))[1] > 200  # debout : du vert au-dessus du centre
+    assert pixel(frame, (540 - 200, 960))[1] < 60  # et plus rien sur le côté
 
 
 def test_text_fonts_and_alignment_are_drawn() -> None:
@@ -201,5 +202,5 @@ async def test_a_video_laid_over_shorter_than_the_montage(tmp_path: Path) -> Non
         [ClipSource(clip, MediaKind.VIDEO, MediaEdit(), 3)], [LayerSource(over, MediaKind.VIDEO, layer)], [], [], out
     )
     assert 4.6 < facts.duration < 5.4
-    assert _frame(out, 1.8, tmp_path / "pendant.png").getpixel((540, 576))[1] > 150  # la vidéo verte, en haut
-    assert _frame(out, 4.0, tmp_path / "apres.png").getpixel((540, 576))[1] < 60  # partie, le montage continue
+    assert pixel(_frame(out, 1.8, tmp_path / "pendant.png"), (540, 576))[1] > 150  # la vidéo verte, en haut
+    assert pixel(_frame(out, 4.0, tmp_path / "apres.png"), (540, 576))[1] < 60  # partie, le montage continue

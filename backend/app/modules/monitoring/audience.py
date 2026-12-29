@@ -7,8 +7,8 @@ quelqu'un : des nombres par jour, des parts, jamais un identifiant, un nom ou un
   quelqu'un, ou utilisé l'app (le dernier usage de chaque appareil seulement : il ne compte que pour ce dernier jour).
 - La RÉTENTION à J+N d'une cohorte (les comptes créés une même semaine) : la part de ses comptes actifs au moins une
   fois N jours ou plus après leur création.
-- Le TRAFIC : le journal d'accès JSON de Caddy (le trafic public, diniz.example.org), lu à la fin du fichier ; sans droit
-  de lecture, c'est dit.
+- Le TRAFIC : le journal d'accès JSON de Caddy (le trafic public, diniz.example.org), lu à la fin du fichier ; sans
+  droit de lecture, c'est dit.
 - Les REVENUS : les transactions App Store et Google Play vérifiées (store_transactions), en production ; le prix n'est
   connu que pour les licences (store/products.py) — les abonnements sont comptés, pas chiffrés.
 """

@@ -6,15 +6,16 @@ import subprocess
 import uuid
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from typing import Any
 
-import imageio_ffmpeg
+import imageio_ffmpeg  # type: ignore[import-untyped]
 from httpx import AsyncClient
 from PIL import Image
 
 from app.core.config import Settings
 from app.core.db import Database
 from app.modules.drafts.service import DraftService
-from tests.conftest import SignUp
+from tests.conftest import SignUp, pixel
 
 
 def _jpeg(size: tuple[int, int] = (400, 300), color: tuple[int, int, int] = (200, 90, 40)) -> bytes:
@@ -23,7 +24,9 @@ def _jpeg(size: tuple[int, int] = (400, 300), color: tuple[int, int, int] = (200
     return buffer.getvalue()
 
 
-async def _send(client: AsyncClient, who: dict[str, str], data: bytes, mime: str, finish: bool = True) -> dict:
+async def _send(
+    client: AsyncClient, who: dict[str, str], data: bytes, mime: str, finish: bool = True
+) -> dict[str, Any]:
     """Envoie un fichier par morceaux de 1 000 octets ; le termine si demandé."""
     started = await client.post(
         "/v1/uploads", json={"mime": mime, "size": len(data), "sha256": hashlib.sha256(data).hexdigest()}, headers=who
@@ -47,7 +50,7 @@ async def _send(client: AsyncClient, who: dict[str, str], data: bytes, mime: str
     return dict(upload)
 
 
-async def _save(client: AsyncClient, who: dict[str, str], draft_id: str, **fields: object) -> dict:
+async def _save(client: AsyncClient, who: dict[str, str], draft_id: str, **fields: object) -> dict[str, Any]:
     body = {"version": 0, "text": "Trois soirs sur la côte", "salon": "photo", "media": [], **fields}
     response = await client.put(f"/v1/drafts/{draft_id}", json=body, headers=who)
     assert response.status_code == 200, response.text
@@ -157,7 +160,7 @@ async def test_publication_waits_for_its_media_then_renders_once(
     assert [(m["width"], m["height"]) for m in work["gallery"]] == [(240, 300), (240, 300)]
     path = Path(settings.media_dir) / work["gallery"][0]["url"].rsplit("/", 1)[1]
     with Image.open(path) as rendered:
-        red, green, blue = rendered.convert("RGB").getpixel((120, 150))
+        red, green, blue = pixel(rendered.convert("RGB"), (120, 150))
     assert red == green == blue
     # L'original reste intact, et publier encore ne crée rien de plus.
     repeat = await client.post(f"/v1/drafts/{draft_id}/publish", json={"key": "autre-cle-2"}, headers=ana)

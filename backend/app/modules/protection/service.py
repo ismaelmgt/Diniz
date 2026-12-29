@@ -227,7 +227,7 @@ class ProtectionService:
         digest = sha256.lower()
         rows = await self._protection.with_digest(digest)
         registered = [r for r in rows if r.state == "registered"]
-        first = (registered or rows or [None])[0]
+        first = next(iter(registered or rows), None)
         found = await self._rights.find(digest) if self._rights.enabled and not registered else None
         out = FileCheckOut(
             sha256=digest,
@@ -290,7 +290,7 @@ def _work_out(content_id: uuid.UUID, rows: Sequence[ProtectedMedia]) -> Protecte
         registered_at=_iso(max((r.registered_at for r in rows if r.registered_at), default=None)) if done else "",
         tree_size=max(r.tree_size for r in rows) if done else 0,
         root_hash=max(rows, key=lambda r: r.tree_size).root_hash if done else "",
-        files=[ProtectedFileOut(position=r.position, kind=r.kind, sha256=r.sha256, state=r.state) for r in rows],  # type: ignore[arg-type]
+        files=[ProtectedFileOut(position=r.position, kind=r.kind, sha256=r.sha256, state=r.state) for r in rows],
     )
 
 

@@ -1,6 +1,8 @@
 """Le relais : je fais passer l'œuvre d'un autre dans le « Pour toi » de mes abonnés, « relayé par » moi ; l'aura que
 donnent les comptes que je suis s'y voit de même (« X a donné de l'aura »)."""
 
+from typing import Any
+
 from httpx import AsyncClient
 
 from app.core.config import Settings
@@ -17,7 +19,7 @@ async def _publish(client: AsyncClient, creator: dict[str, str], title: str) -> 
     return str(response.json()["id"])
 
 
-async def _for_you(client: AsyncClient, who: dict[str, str]) -> dict[str, dict]:
+async def _for_you(client: AsyncClient, who: dict[str, str]) -> dict[str, dict[str, Any]]:
     response = await client.get("/v1/feed/for-you", headers=who)
     assert response.status_code == 200, response.text
     return {i["content"]["title"]: i for i in response.json()}

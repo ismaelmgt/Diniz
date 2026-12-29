@@ -12,6 +12,13 @@ from app.core.db import Database
 from app.main import create_app
 
 
+def pixel(image: Image.Image, at: tuple[int, int]) -> tuple[int, ...]:
+    """Les composantes (rouge, vert, bleu…) d'un point d'une image en couleurs."""
+    value = image.getpixel(at)
+    assert isinstance(value, tuple)
+    return value
+
+
 def _memory_db() -> Database:
     return Database("sqlite+aiosqlite:///:memory:", connect_args={"check_same_thread": False}, poolclass=StaticPool)
 

@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-import imageio_ffmpeg
+import imageio_ffmpeg  # type: ignore[import-untyped]
 import pytest
 from httpx import AsyncClient
 from PIL import Image
@@ -26,7 +26,7 @@ from tests.conftest import SignUp
 SECRET = "secret-de-test-pour-livekit"
 
 
-def _claims(token: str) -> dict:
+def _claims(token: str) -> dict[str, Any]:
     head, body, signature = token.split(".")
     expected = hmac.new(SECRET.encode(), f"{head}.{body}".encode(), hashlib.sha256).digest()
     assert base64.urlsafe_b64decode(signature + "==") == expected

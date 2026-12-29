@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Le fond de l'écran de lancement : celui de l'app (DinizColors.background), clair ici, sombre en mode nuit. -->
+    <color name="launch_background">#FAFAF9</color>
+
+    <!-- Le thème du lancement : le lion sur le fond de l'app, le temps que l'app s'ouvre (Android 8 à 11). -->
+    <style name="Theme.Diniz.Launch" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@drawable/launch_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

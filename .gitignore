@@ -1,0 +1,43 @@
+# macOS
+.DS_Store
+
+# Xcode / SwiftPM
+ios/**/xcuserdata/
+ios/**/DerivedData/
+ios/**/.build/
+ios/**/.swiftpm/
+*.xcuserstate
+
+# Android / Gradle
+android/.gradle/
+android/**/.gradle/
+android/**/build/
+android/local.properties
+android/.idea/
+android/.kotlin/
+*.iml
+
+# Python
+backend/.venv/
+**/__pycache__/
+backend/.mypy_cache/
+backend/.ruff_cache/
+backend/.pytest_cache/
+backend/*.egg-info/
+
+# Secrets
+.env
+*.env.local
+
+# reco : données et sorties locales
+reco/data/
+reco/runs/
+
+# Les modèles de l'examen automatique : téléchargés à part (voir screen/README.md).
+screen/models/
+
+# Réponses de DeepL gardées par tools/i18n/translate.py
+tools/i18n/.cache/
+
+# Les archives App Store (tools/archiver-app-store.sh)
+ios/build/

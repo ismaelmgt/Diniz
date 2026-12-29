@@ -1,0 +1,7 @@
+.venv/
+.env
+*.db
+# Fichiers envoyés en local (le dossier racine seulement, pas le module app/modules/media).
+/media/
+.import_linter_cache/
+/sauvegardes/

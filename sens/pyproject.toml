@@ -1,0 +1,12 @@
+[project]
+name = "diniz-sens"
+version = "0.1.0"
+description = "Service de sens de DINIZ : lit une œuvre (images ou texte) et rend un vecteur normé, sans rien garder"
+requires-python = ">=3.9"
+dependencies = ["torch>=2.4", "transformers>=5", "pillow>=10"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 120

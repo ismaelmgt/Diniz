@@ -1,0 +1,263 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		D4778F987BC96AEDF81C1352 /* DinizUIKit in Frameworks */ = {isa = PBXBuildFile; productRef = 6AE65309823CF19AA4735767 /* DinizUIKit */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		F26BDE8551E5FDA098CB2180 /* DINIZModeration.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DINIZModeration.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		5DFB1312F8D95B079BDFD9C1 /* App */ = {isa = PBXFileSystemSynchronizedRootGroup; path = App; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		7A540371DA450EEFE5C5B0B5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D4778F987BC96AEDF81C1352 /* DinizUIKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		D969C21DB3C083D7235F7CE8 = {
+			isa = PBXGroup;
+			children = (
+				5DFB1312F8D95B079BDFD9C1 /* App */,
+				A67E81744E9891975FE4230D /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A67E81744E9891975FE4230D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F26BDE8551E5FDA098CB2180 /* DINIZModeration.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0E6BE93A4ED5C9DE64835848 /* DINIZModeration */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6434DD12D4C329A5556E37F3 /* Build configuration list for PBXNativeTarget "DINIZModeration" */;
+			buildPhases = (
+				8DDE4C67203445BEF771BAB5 /* Sources */,
+				7A540371DA450EEFE5C5B0B5 /* Frameworks */,
+				358A2B74DBA99683C2521E1F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				5DFB1312F8D95B079BDFD9C1 /* App */,
+			);
+			name = DINIZModeration;
+			packageProductDependencies = (
+				6AE65309823CF19AA4735767 /* DinizUIKit */,
+			);
+			productName = DINIZModeration;
+			productReference = F26BDE8551E5FDA098CB2180 /* DINIZModeration.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D0C8789939A8D91271E6E56E /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1640;
+				LastUpgradeCheck = 1640;
+				TargetAttributes = {
+					0E6BE93A4ED5C9DE64835848 = {
+						CreatedOnToolsVersion = 16.4;
+					};
+				};
+			};
+			buildConfigurationList = 0BE02CD75EE5546EBED3A214 /* Build configuration list for PBXProject "DINIZModeration" */;
+			developmentRegion = fr;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				fr,
+				Base,
+			);
+			mainGroup = D969C21DB3C083D7235F7CE8;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				74719403756A674CAE1965F9 /* XCLocalSwiftPackageReference "../Packages/DinizUIKit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A67E81744E9891975FE4230D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				0E6BE93A4ED5C9DE64835848 /* DINIZModeration */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		358A2B74DBA99683C2521E1F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		8DDE4C67203445BEF771BAB5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		120F8068734BF7D028633DFF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		5C39311CC3A44FBDBAF75298 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		9DB4D12170045DC8785D3A74 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				DINIZ_API_URL = "http://localhost:8000";
+				INFOPLIST_FILE = "Config/Info-Debug.plist";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = DINIZMOD;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.diniz.moderation;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		7CF5ED367EBAB9B6016018D5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = DINIZMOD;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.diniz.moderation;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0BE02CD75EE5546EBED3A214 /* Build configuration list for PBXProject "DINIZModeration" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				120F8068734BF7D028633DFF /* Debug */,
+				5C39311CC3A44FBDBAF75298 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		6434DD12D4C329A5556E37F3 /* Build configuration list for PBXNativeTarget "DINIZModeration" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9DB4D12170045DC8785D3A74 /* Debug */,
+				7CF5ED367EBAB9B6016018D5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		74719403756A674CAE1965F9 /* XCLocalSwiftPackageReference "../Packages/DinizUIKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../Packages/DinizUIKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		6AE65309823CF19AA4735767 /* DinizUIKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DinizUIKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = D0C8789939A8D91271E6E56E /* Project object */;
+}

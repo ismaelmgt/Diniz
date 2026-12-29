@@ -1,0 +1,6 @@
+{
+  "note": "Phrases que l'anglais de l'app laisse ambiguës pour DeepL : l'anglais à lui envoyer à la place (l'app garde le sien). Une forme de pluriel : {\"one\": …, \"other\": …}. Clé : la phrase française du catalogue.",
+  "hints": {
+    "%lld abonnements": {"one": "%lld subscription", "other": "%lld subscriptions"}
+  }
+}

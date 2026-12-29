@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Écrit par tools/i18n/android_i18n.py resources : les langues de l'app, dans l'ordre. -->
+<resources>
+    <string-array name="diniz_languages" translatable="false">
+        <item>fr</item>
+        <item>en</item>
+        <item>es</item>
+        <item>ar</item>
+        <item>pt-BR</item>
+        <item>de</item>
+        <item>zh-Hans</item>
+        <item>ja</item>
+        <item>ru</item>
+        <item>tr</item>
+        <item>id</item>
+        <item>it</item>
+        <item>ko</item>
+        <item>pl</item>
+        <item>nl</item>
+        <item>uk</item>
+        <item>vi</item>
+        <item>th</item>
+        <item>pt-PT</item>
+        <item>ro</item>
+        <item>he</item>
+        <item>el</item>
+        <item>cs</item>
+    </string-array>
+</resources>

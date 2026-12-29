@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- L'icône de l'écran de démarrage d'Android 12 : une zone de 240 dp dont le système ne montre que le centre ; le lion
+     y est réduit pour paraître à 128 dp, la taille de l'écran de chargement. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/launch_lion"
+    android:inset="23.3%" />

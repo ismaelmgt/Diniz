@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Enregistrer une photo reçue : nécessaire seulement jusqu'à Android 9. -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
+
+    <!-- Galerie intégrée de la création : lire les photos et vidéos du téléphone (accès complet ou limité). -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+
+    <!-- Messagerie : enregistrer un message vocal (le micro est demandé au premier enregistrement). Stories : le son
+         des vidéos, demandé à la première. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <!-- Stories : l'appareil photo dans l'app (demandé à l'ouverture de l'appareil) ; un téléphone sans appareil garde
+         sa pellicule. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera.any" android:required="false" />
+
+    <!-- L'état du réseau : vidéos en Wi-Fi seulement, reprise du montage. Les permissions des appels audio sont dans
+         le manifeste de :feature:calls, fusionné en debug seulement. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <application
+        android:name=".DinizApp"
+        android:icon="@mipmap/ic_launcher"
+        android:label="Diniz"
+        android:localeConfig="@xml/locales_config"
+        android:supportsRtl="false"
+        android:theme="@android:style/Theme.Material.NoActionBar">
+        <!-- Le lion sur le fond de l'app pendant le lancement ; l'activité reprend ensuite le thème de l'app. -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.Diniz.Launch">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <!-- Partage du fichier CSV des statistiques (cache/exports) et des prises de l'appareil (cache/appareil). -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fichiers"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/fichiers_partages" />
+        </provider>
+    </application>
+</manifest>

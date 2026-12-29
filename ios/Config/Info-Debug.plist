@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- L'écran de lancement : le lion sur le fond de l'app (clair ou sombre), repris tel quel par l'écran de
+	     chargement de l'app (AppRoot) : on passe de l'un à l'autre sans que rien ne bouge. -->
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>LaunchBackground</string>
+		<key>UIImageName</key>
+		<string>LaunchLion</string>
+		<key>UIImageRespectsSafeAreaInsets</key>
+		<false/>
+	</dict>
+	<!-- Développement uniquement (build Debug) : serveur de test en HTTP, sur le réseau de la maison (.local) ou par
+	     VPN (adresse 100.64.x, que NSAllowsLocalNetworking ne couvre pas). Jamais dans la version de l'App Store. -->
+	<key>DinizAPIURL</key>
+	<string>$(DINIZ_API_URL)</string>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+	</dict>
+	<!-- Les appels : sonner app fermée (PushKit), garder le son pendant l'appel, recevoir les notifications. -->
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+		<string>remote-notification</string>
+	</array>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>DINIZ se connecte au serveur de développement sur ton réseau local.</string>
+</dict>
+</plist>

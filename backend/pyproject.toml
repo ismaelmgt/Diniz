@@ -1,0 +1,193 @@
+[project]
+name = "diniz-backend"
+version = "0.1.0"
+description = "Backend DINIZ — FastAPI, modules api → service → repository (ADR 0001)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "pydantic>=2.8",
+    "pydantic-settings>=2.4",
+    "sqlalchemy[asyncio]>=2.0.30",
+    "asyncpg>=0.29",
+    "python-multipart>=0.0.9",
+    "pillow>=10.4",
+    "imageio-ffmpeg>=0.8.1",
+    "alembic>=1.13",
+    # Empreintes des œuvres (son, image) : reconnaître un fichier transformé (module fingerprints).
+    # Les versions validées par le banc d'essai.
+    "numpy>=2.4.6,<2.5",
+    "opencv-python-headless>=5.0.0.93,<5.1",
+    "httpx[http2]>=0.27",
+    "cryptography>=44",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.2",
+    "pytest-asyncio>=0.23",
+    "httpx>=0.27",
+    "aiosqlite>=0.20",
+    "ruff>=0.6",
+    "mypy>=1.11",
+    "import-linter>=2.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "SIM", "RUF"]
+allowed-confusables = ["×", "γ", "−", "≤", "≥", "→"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+files = ["app", "tests"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+# Frontières vérifiées par la CI (ADR 0001).
+[tool.importlinter]
+root_package = "app"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Couches de chaque module : api → service → repository → models"
+type = "layers"
+layers = ["api", "service", "(repository)", "(models)"]
+containers = [
+    "app.modules.identity", "app.modules.content", "app.modules.aura",
+    "app.modules.feed", "app.modules.catalog", "app.modules.media", "app.modules.battles",
+    "app.modules.salons", "app.modules.calls", "app.modules.signals", "app.modules.profiles",
+    "app.modules.follows", "app.modules.stats", "app.modules.imports",
+    "app.modules.notifications", "app.modules.works", "app.modules.reports", "app.modules.account", "app.modules.projects",
+    "app.modules.places", "app.modules.saves", "app.modules.echo", "app.modules.drafts", "app.modules.moderation",
+    "app.modules.messages", "app.modules.atelier", "app.modules.monitoring", "app.modules.protection",
+    "app.modules.voice", "app.modules.collab_access", "app.modules.store", "app.modules.licences", "app.modules.genesis",
+    "app.modules.streams",
+]
+
+[[tool.importlinter.contracts]]
+name = "L'api d'un module ne parle qu'à son service"
+type = "forbidden"
+source_modules = [
+    "app.modules.identity.api", "app.modules.content.api", "app.modules.aura.api",
+    "app.modules.media.api", "app.modules.battles.api", "app.modules.salons.api",
+    "app.modules.calls.api", "app.modules.signals.api", "app.modules.profiles.api",
+    "app.modules.follows.api", "app.modules.stats.api", "app.modules.imports.api",
+    "app.modules.notifications.api", "app.modules.works.api", "app.modules.reports.api",
+    "app.modules.account.api", "app.modules.projects.api", "app.modules.places.api",
+    "app.modules.saves.api", "app.modules.echo.api", "app.modules.drafts.api", "app.modules.moderation.api",
+    "app.modules.messages.api", "app.modules.atelier.api", "app.modules.monitoring.api", "app.modules.protection.api",
+    "app.modules.voice.api", "app.modules.collab_access.api", "app.modules.store.api", "app.modules.licences.api", "app.modules.genesis.api", "app.modules.streams.api",
+]
+forbidden_modules = [
+    "app.modules.genesis.repository", "app.modules.genesis.models",
+    "app.modules.streams.repository", "app.modules.streams.models",
+    "app.modules.identity.repository", "app.modules.identity.models",
+    "app.modules.content.repository", "app.modules.content.models",
+    "app.modules.aura.repository", "app.modules.aura.models",
+    "app.modules.media.repository", "app.modules.media.models",
+    "app.modules.battles.repository", "app.modules.battles.models",
+]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "Un module n'accède jamais au repository ni aux models d'un autre"
+type = "independence"
+modules = [
+    "app.modules.identity.repository", "app.modules.content.repository",
+    "app.modules.aura.repository", "app.modules.media.repository", "app.modules.battles.repository",
+    "app.modules.calls.repository", "app.modules.signals.repository", "app.modules.follows.repository",
+    "app.modules.imports.repository", "app.modules.notifications.repository",
+    "app.modules.reports.repository", "app.modules.projects.repository", "app.modules.saves.repository",
+    "app.modules.echo.repository", "app.modules.drafts.repository", "app.modules.moderation.repository",
+    "app.modules.messages.repository", "app.modules.atelier.repository", "app.modules.protection.repository",
+    "app.modules.fingerprints.repository", "app.modules.voice.repository",
+    "app.modules.collab_access.repository", "app.modules.store.repository", "app.modules.licences.repository",
+    "app.modules.genesis.repository", "app.modules.streams.repository", "app.modules.meanings.repository",
+]
+
+[[tool.importlinter.contracts]]
+name = "Œuvres, aura et fil ne touchent pas aux données de l'identité"
+type = "forbidden"
+source_modules = [
+    "app.modules.content", "app.modules.aura", "app.modules.feed", "app.modules.catalog", "app.modules.media",
+    "app.modules.battles", "app.modules.salons", "app.modules.calls", "app.modules.signals",
+    "app.modules.profiles", "app.modules.follows", "app.modules.stats", "app.modules.imports",
+    "app.modules.notifications", "app.modules.works", "app.modules.reports", "app.modules.account", "app.modules.projects", "app.modules.saves",
+    "app.modules.echo", "app.modules.drafts", "app.modules.moderation", "app.modules.messages",
+    "app.modules.atelier", "app.modules.monitoring", "app.modules.protection", "app.modules.voice",
+    "app.modules.collab_access", "app.modules.store", "app.modules.licences", "app.modules.genesis",
+    "app.modules.streams",
+]
+forbidden_modules = ["app.modules.identity.repository", "app.modules.identity.models"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "Le fil et l'aura ne touchent pas aux données des œuvres"
+type = "forbidden"
+source_modules = [
+    "app.modules.aura", "app.modules.feed", "app.modules.battles", "app.modules.salons", "app.modules.calls",
+]
+forbidden_modules = ["app.modules.content.repository", "app.modules.content.models"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "Les règles pures n'importent ni la base, ni le réseau, ni FastAPI"
+type = "forbidden"
+source_modules = [
+    "app.modules.aura.rules", "app.modules.moderation.rules", "app.modules.voice.rules", "app.modules.licences.rules",
+    "app.modules.store.products",
+]
+forbidden_modules = ["fastapi", "sqlalchemy", "app.core.db", "httpx"]
+
+[[tool.importlinter.contracts]]
+name = "Le cœur technique ne dépend d'aucun module métier"
+type = "forbidden"
+source_modules = ["app.core"]
+forbidden_modules = ["app.modules"]
+
+[[tool.importlinter.contracts]]
+name = "Seul le module média touche à ses fichiers et à sa table"
+type = "forbidden"
+source_modules = [
+    "app.modules.content", "app.modules.aura", "app.modules.feed", "app.modules.identity", "app.modules.drafts",
+]
+forbidden_modules = ["app.modules.media.repository", "app.modules.media.models", "app.modules.media.color"]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "L'aura et les œuvres ignorent les battles (pas de dépendance circulaire)"
+type = "forbidden"
+source_modules = ["app.modules.aura", "app.modules.content", "app.modules.media", "app.modules.identity"]
+forbidden_modules = ["app.modules.battles", "app.modules.calls"]
+
+[[tool.importlinter.contracts]]
+name = "La modération ne touche aux œuvres et aux signalements que par leurs services"
+type = "forbidden"
+source_modules = ["app.modules.moderation"]
+forbidden_modules = [
+    "app.modules.content.repository", "app.modules.content.models",
+    "app.modules.reports.repository", "app.modules.reports.models",
+]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "Payer ne donne rien ailleurs : l'aura, le fil, les battles et la modération ignorent Collab et les achats"
+type = "forbidden"
+source_modules = [
+    "app.modules.aura", "app.modules.feed", "app.modules.battles", "app.modules.calls", "app.modules.salons",
+    "app.modules.moderation", "app.modules.screening", "app.modules.reports",
+]
+forbidden_modules = ["app.modules.collab_access", "app.modules.store", "app.modules.licences"]
+allow_indirect_imports = true

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Développement uniquement (build Debug) : serveur de test en HTTP, sur le réseau de la maison (.local) ou par
+	     VPN (adresse 100.64.x, que NSAllowsLocalNetworking ne couvre pas). -->
+	<key>DinizAPIURL</key>
+	<string>$(DINIZ_API_URL)</string>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+	</dict>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>DINIZ Modération se connecte au serveur de développement sur ton réseau local.</string>
+</dict>
+</plist>

@@ -1,0 +1,6 @@
+# Client généré à chaque compilation depuis openapi.json (copie de api/openapi.json, ADR 0001).
+generate:
+  - types
+  - client
+accessModifier: public
+namingStrategy: idiomatic

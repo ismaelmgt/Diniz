@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- L'écran de lancement : le lion sur le fond de l'app (clair ou sombre), repris tel quel par l'écran de
+	     chargement de l'app (AppRoot) : on passe de l'un à l'autre sans que rien ne bouge. -->
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>LaunchBackground</string>
+		<key>UIImageName</key>
+		<string>LaunchLion</string>
+		<key>UIImageRespectsSafeAreaInsets</key>
+		<false/>
+	</dict>
+	<!-- La version de l'App Store : le serveur public de DINIZ, en HTTPS (certificat Let's Encrypt). -->
+	<key>DinizAPIURL</key>
+	<string>https://diniz.example.org</string>
+	<!-- Chiffrement : cette version n'a que le HTTPS du système et des empreintes SHA-256 (ni appels ni directs) :
+	     aucun chiffrement à déclarer. -->
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<!-- Pas de mode d'arrière-plan : les notifications sont des alertes ordinaires, sans réveil de l'app. Les appels et
+	     les directs (son en fond, PushKit) attendent la 1.2.0. -->
+</dict>
+</plist>

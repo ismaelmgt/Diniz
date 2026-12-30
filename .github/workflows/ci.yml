@@ -57,8 +57,10 @@ jobs:
 
   ios:
     name: iOS (compilation)
-    # macos-26 : l'app vise iOS 26, que l'Xcode par défaut de macos-15 (16.4) ne connaît pas.
-    runs-on: macos-26
+    # xcode-27 : la version d'Xcode avec laquelle l'app est développée (27.3) ; elle ne compile pas avec Xcode 26.
+    runs-on: xcode-27
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
     defaults:
       run:
         working-directory: ios
